@@ -1,0 +1,122 @@
+---
+/**
+ * Reviews — "Don't Take Our Word For It": three Google review quotes on an
+ * inverted (cream) band, plus a link out to the full Google reviews.
+ *
+ * This is one of two light-on-dark sections, so it sets its own foreground
+ * colours rather than inheriting the site's cream-on-black defaults.
+ */
+import SectionHeading from '../SectionHeading.astro';
+
+const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/search?q=Confused+Kitchen+Scarborough+reviews';
+
+const reviews = [
+  {
+    quote:
+      'Absolutely love the owner and the types of food combinations you can get here. We loved literally every mutton dish - mutton smash burgers, mutton poutine, mutton rolls you name it!...',
+  },
+  {
+    quote:
+      'This is our go to burger take out and have been coming here for the past few years. The quality is always consistent, the staff is always so friendly and the value is amazing...',
+  },
+  {
+    quote:
+      'Confused Kitchen is to die for, their food is excellent, perfectly seasoned, and on point. I love their rolls❤️. The service is warming with the lovely staff...',
+  },
+];
+---
+
+<section class="reviews">
+  <div class="container">
+    <div class="head">
+      <SectionHeading eyebrow="Google Reviews" title="Don't Take Our Word For It" align="center" />
+    </div>
+
+    <div class="grid">
+      {reviews.map((review) => (
+        <figure class="card" data-reveal>
+          <span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+          <blockquote class="quote">"{review.quote}"</blockquote>
+        </figure>
+      ))}
+    </div>
+
+    <div class="cta">
+      <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" class="btn">
+        Read All Reviews on Google
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Inverted band: cream background, dark text. */
+  .reviews {
+    background: var(--cream);
+    color: var(--bg);
+  }
+
+  .reviews .container {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+
+  .head {
+    margin-bottom: 52px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid rgba(14, 12, 11, 0.08);
+    border-radius: 6px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(14, 12, 11, 0.05);
+  }
+
+  .stars {
+    color: var(--star);
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .quote {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: rgba(14, 12, 11, 0.85);
+  }
+
+  .cta {
+    text-align: center;
+    margin-top: 44px;
+  }
+
+  /* Dark outlined button, styled locally since this band is light. */
+  .btn {
+    display: inline-block;
+    border: 1.5px solid var(--bg);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 3px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover {
+    background: var(--bg);
+    color: var(--cream);
+  }
+</style>

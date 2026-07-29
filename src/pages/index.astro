@@ -1,0 +1,75 @@
+---
+/**
+ * Home page — assembles the homepage sections in order and emits the
+ * Restaurant JSON-LD structured data.
+ *
+ * Each section is its own component under src/components/home/, so this file
+ * stays a readable table of contents for the page. The JSON-LD is built from
+ * the shared site data (src/data/site.ts) so the rich-result info Google reads
+ * can never disagree with what's on the page.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Promise from '../components/home/Promise.astro';
+import SignatureDishes from '../components/home/SignatureDishes.astro';
+import Gallery from '../components/home/Gallery.astro';
+import Reviews from '../components/home/Reviews.astro';
+import Visit from '../components/home/Visit.astro';
+import Social from '../components/home/Social.astro';
+import { business, hours, socials } from '../data/site';
+
+/* Restaurant structured data. `openingHoursSpecification` is generated from
+   hours.schema so opening times live in exactly one place. */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: business.name,
+  alternateName: 'Confused Kitchen Fusion Restaurant',
+  description:
+    'Tamil fusion restaurant blending Tamil flavours with North American classics. 100% Halal.',
+  servesCuisine: ['Tamil', 'Sri Lankan', 'Fusion', 'Halal'],
+  priceRange: '$$',
+  telephone: '+1-416-292-3313',
+  email: business.email,
+  url: 'https://confusedkitchen.ca',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '5005 Steeles Ave E Unit #107',
+    addressLocality: 'Scarborough',
+    addressRegion: 'ON',
+    postalCode: 'M1V 5K1',
+    addressCountry: 'CA',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.4',
+    reviewCount: '649',
+  },
+  openingHoursSpecification: hours.schema.map((spec) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: spec.dayOfWeek,
+    opens: spec.opens,
+    closes: spec.closes,
+  })),
+  sameAs: [socials.instagram, socials.tiktok],
+};
+---
+
+<BaseLayout
+  title="Confused Kitchen | Tamil Fusion Restaurant in Scarborough, ON"
+  description="Confused Kitchen - Tamil fusion restaurant in Scarborough. Home of the Mac & Cheese Mutton Roll, kothu roti, smash burgers and devil fries. 100% Halal. Order online for pickup at 5005 Steeles Ave E."
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <Hero />
+  <Promise />
+  <SignatureDishes />
+  <Gallery />
+  <Reviews />
+  <Visit />
+  <Social />
+</BaseLayout>

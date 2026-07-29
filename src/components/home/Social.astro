@@ -1,0 +1,127 @@
+---
+/**
+ * Social — "@ConfusedKitchen": a six-image Instagram-style grid (each image
+ * links to the profile) followed by Instagram / TikTok buttons.
+ */
+import { socials } from '../../data/site';
+
+/* Six recent-looking food shots; every tile links to the Instagram profile. */
+const posts = [
+  {
+    src: 'https://static.wixstatic.com/media/01c356_ad2061e4111641de9da8c26b55f7145a~mv2.jpg/v1/crop/x_710,y_68,w_1726,h_1869/fill/w_420,h_420,al_c,q_85/ig-1.jpg',
+    alt: 'Instagram post ofepic rolls',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_0c8ec1c98b364e9ca495fcc6edf1a722~mv2.jpg/v1/crop/x_0,y_373,w_1080,h_1175/fill/w_420,h_420,al_c,q_85/ig-2.jpg',
+    alt: 'Instagram post ofdessert rolls',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_73efa98f4c6549fda66d8959f49944d7~mv2.jpg/v1/crop/x_770,y_0,w_1814,h_1965/fill/w_420,h_420,al_c,q_85/ig-3.jpg',
+    alt: 'Instagram post ofsmash burger',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/crop/x_753,y_0,w_1849,h_2000/fill/w_420,h_420,al_c,q_85/ig-4.jpg',
+    alt: 'Instagram post ofkothu roti',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_79e76c8a064c4132a13458afc157b41e~mv2.jpg/v1/crop/x_219,y_661,w_1436,h_1563/fill/w_420,h_420,al_c,q_85/ig-5.jpg',
+    alt: 'Instagram post ofchili chicken',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_5cf2b0cab8394422aaf0b3e900ca6cde~mv2.jpg/v1/crop/x_221,y_646,w_1394,h_1516/fill/w_420,h_420,al_c,q_85/ig-6.jpg',
+    alt: 'Instagram post ofbiryani',
+  },
+];
+---
+
+<section class="social">
+  <div class="container inner">
+    <p class="eyebrow">Follow the fusion</p>
+    <h2 class="section-title handle">@ConfusedKitchen</h2>
+    <p class="sub">New drops and specials. Follow us on Instagram and TikTok.</p>
+
+    <div class="grid">
+      {posts.map((post) => (
+        <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Confused Kitchen on Instagram">
+          <img src={post.src} alt={post.alt} class="tile" width="420" height="420" loading="lazy" />
+        </a>
+      ))}
+    </div>
+
+    <div class="buttons">
+      <a href={socials.instagram} target="_blank" rel="noopener noreferrer" class="pill">Instagram</a>
+      <a href={socials.tiktok} target="_blank" rel="noopener noreferrer" class="pill">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .social {
+    background: var(--panel);
+    border-top: 1px solid rgba(250, 246, 240, 0.06);
+  }
+
+  .inner {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    text-align: center;
+  }
+
+  .handle {
+    /* Slightly tighter than the shared .section-title default reads better
+       for a handle. */
+    margin: 0;
+  }
+
+  .sub {
+    margin: 16px 0 0;
+    font-size: 16px;
+    color: var(--ink-55);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 44px;
+  }
+
+  .tile {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: opacity 0.18s ease;
+  }
+  .tile:hover {
+    opacity: 0.75;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .pill {
+    border: 1.5px solid rgba(250, 246, 240, 0.4);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 3px;
+  }
+  .pill:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* Reflow the 6-up grid on smaller screens. */
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

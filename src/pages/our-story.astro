@@ -1,0 +1,476 @@
+---
+/**
+ * Our Story page — the brand story: founder intro, what "fusion" means, the
+ * kitchen's guiding rules, and a closing CTA.
+ *
+ * These sections are one-offs (used only here), so they live inline in this
+ * page rather than as shared components — but the repeated bits within the
+ * page (the three "fusion" cards, the four "rules") are driven by local data
+ * arrays so the markup stays a clean loop.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import { business, ORDER_ONLINE_URL } from '../data/site';
+
+/* Section 3 — "What Confused Actually Means": the three-card explainer. */
+const fusionCards = [
+  {
+    step: '01 · Roots',
+    title: 'Tamil at Heart',
+    copy: 'Slow-cooked mutton curry and proper kothu technique, with spice blends made in-house. The foundations are the real thing.',
+  },
+  {
+    step: '02 · Remix',
+    title: 'Scarborough Raised',
+    copy: 'Smash burgers and poutine, the comfort food of home number two, holding its own on the same menu.',
+  },
+  {
+    step: '03 · Fused',
+    title: 'Better Together',
+    copy: "Mac & cheese meets mutton curry. Butter chicken meets fries. When the two worlds collide, nobody's confused for long.",
+  },
+];
+
+/* Section 4 — "The Rules We Cook By": the numbered values list. */
+const rules = [
+  {
+    num: '01',
+    title: 'Fresh, fried to order',
+    copy: 'Rolls are hand-rolled daily and never fried until you order them.',
+  },
+  {
+    num: '02',
+    title: '100% Halal, always',
+    copy: 'Everything on the menu, from the mutton to the smash patties.',
+  },
+  {
+    num: '03',
+    title: 'Spice is your call',
+    copy: 'Levels 1 to 3 on kothus and curries, mild enough for first-timers, hot enough for the aunties.',
+  },
+  {
+    num: '04',
+    title: 'Community first',
+    copy: 'Born at Steeles & Markham Rd, cooking for the neighbourhood that raised us. Takeout and catering, with frozen rolls for home.',
+  },
+];
+
+/* The 2×2 photo grid beside the rules. */
+const ruleImages = [
+  {
+    src: 'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/crop/x_753,y_0,w_1849,h_2000/fill/w_600,h_720,al_c,q_85/story-kothu.jpg',
+    alt: 'Kothu roti fresh off the griddle',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_79e76c8a064c4132a13458afc157b41e~mv2.jpg/v1/crop/x_219,y_661,w_1436,h_1563/fill/w_600,h_720,al_c,q_85/story-chili.jpg',
+    alt: 'Chili chicken tossed with peppers',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_2744d893c0fd45abb2238a3ad14c0a35~mv2.jpg/v1/crop/x_193,y_382,w_1229,h_1327/fill/w_600,h_720,al_c,q_85/story-mac.jpg',
+    alt: 'House-made creamy mac and cheese',
+  },
+  {
+    src: 'https://static.wixstatic.com/media/01c356_0c8ec1c98b364e9ca495fcc6edf1a722~mv2.jpg/v1/crop/x_0,y_373,w_1080,h_1175/fill/w_600,h_720,al_c,q_85/story-dessert.jpg',
+    alt: 'Sweet dessert rolls',
+  },
+];
+
+/* Background photos for the two full-bleed sections. */
+const STORY_HERO =
+  'https://static.wixstatic.com/media/01c356_cd5d9ae800cd4e759ac8d49d6e7aac80~mv2.jpg/v1/fill/w_1920,h_760,al_c,q_85/ck-story-hero.jpg';
+const FOUNDER_IMAGE =
+  'https://static.wixstatic.com/media/01c356_16007bf547ba44d794411314e795e3d5~mv2.jpg/v1/crop/x_814,y_312,w_1370,h_1369/fill/w_900,h_1080,al_c,q_85/ck-story-rolls.jpg';
+const STORY_CTA =
+  'https://static.wixstatic.com/media/01c356_ad2061e4111641de9da8c26b55f7145a~mv2.jpg/v1/fill/w_1920,h_640,al_c,q_85/ck-cta.jpg';
+---
+
+<BaseLayout
+  title="Our Story | Confused Kitchen - Tamil Fusion Born in Scarborough"
+  description="Meet TJ, the Scarborough native behind Confused Kitchen. 25+ years of culinary expertise, Tamil flavours and North American classics, fused since 2018. 100% Halal."
+>
+  <!-- ============ 1. STORY HERO ============ -->
+  <section class="story-hero" style={`--hero-image: url('${STORY_HERO}')`}>
+    <div class="container inner">
+      <p class="kicker" data-reveal style="--reveal-delay: 50ms">
+        Est. {business.established} · Scarborough, ON
+      </p>
+      <h1 class="hero-title" data-reveal style="--reveal-delay: 200ms">
+        Confused? <span class="accent">That's the point.</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- ============ 2. FOUNDER STORY ============ -->
+  <section class="founder">
+    <div class="container grid">
+      <!-- Photo with the "25+ years" badge -->
+      <div class="photo-wrap" data-reveal>
+        <img src={FOUNDER_IMAGE} alt="Hand-rolled epic rolls, the dish that started Confused Kitchen" class="photo" width="900" height="1080" />
+        <div class="badge">25+ years<br /><span>in the kitchen</span></div>
+      </div>
+
+      <!-- Copy -->
+      <div>
+        <p class="eyebrow" data-reveal>Meet the founder</p>
+        <h2 class="section-title" data-reveal>Built by TJ.<br />Raised by Scarborough.</h2>
+        <div class="paras">
+          <p>Confused Kitchen was founded by TJ, a proud Scarborough native with over 25 years of culinary expertise. Growing up between two food worlds, the Tamil flavours of home and the burgers and poutine of the neighbourhood, TJ never saw a reason to choose.</p>
+          <p>So in 2018, he stopped choosing. Confused Kitchen opened its doors with one idea: take the nostalgic tastes of both worlds and fuse them into something bold and new. The Mac & Cheese Mutton Roll was born, and Scarborough hasn't been the same since.</p>
+          <p>Every roll is still hand-rolled. Every kothu still hits the griddle to order. And everything on the menu is 100% Halal.</p>
+        </div>
+        <div class="cta-row">
+          <Button href="/menu" variant="red" size="md">See the Menu</Button>
+          <Button href="/#visit" variant="outline" size="md">Come Say Hi</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHAT FUSION MEANS (light band) ============ -->
+  <section class="fusion">
+    <div class="container">
+      <div class="fusion-head">
+        <SectionHeading
+          eyebrow="Not authentic. Just fusion."
+          title="What &quot;Confused&quot; Actually Means"
+          sub="We're not trying to be your amma's kitchen, and we're not trying to be a diner. We take the best of both and let them collide, on purpose."
+          align="center"
+        />
+      </div>
+
+      <div class="fusion-grid">
+        {fusionCards.map((card) => (
+          <div class="fusion-card" data-reveal>
+            <span class="step">{card.step}</span>
+            <h3 class="fusion-title">{card.title}</h3>
+            <p class="fusion-copy">{card.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. THE RULES WE COOK BY ============ -->
+  <section class="rules">
+    <div class="container grid">
+      <!-- Numbered list -->
+      <div>
+        <p class="eyebrow">Our promise</p>
+        <h2 class="section-title rules-title">The Rules We Cook By</h2>
+        <div class="rules-list">
+          {rules.map((rule) => (
+            <div class="rule" data-reveal>
+              <span class="rule-num">{rule.num}</span>
+              <div>
+                <h3 class="rule-title">{rule.title}</h3>
+                <p class="rule-copy">{rule.copy}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 2×2 photo grid (second column offset for rhythm) -->
+      <div class="rule-photos" data-reveal>
+        {ruleImages.map((img, i) => (
+          <img
+            src={img.src}
+            alt={img.alt}
+            class:list={['rule-photo', { offset: i % 2 === 1 }]}
+            width="600"
+            height="720"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. CLOSING CTA (full-bleed) ============ -->
+  <section class="story-cta" style={`--cta-image: url('${STORY_CTA}')`}>
+    <div class="container inner">
+      <h2 class="cta-title">Come get confused<br /><span class="accent">with us.</span></h2>
+      <p class="cta-sub">
+        {business.address.line1}. Open Tuesday through Sunday. First time? Start
+        with the Mac & Cheese Mutton Roll.
+      </p>
+      <div class="cta-row center">
+        <Button href={ORDER_ONLINE_URL} variant="red" size="lg">Order Online</Button>
+        <Button href={business.address.mapsUrl} variant="outline" size="lg">Get Directions</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Shared accent used by both full-bleed headings. */
+  .accent {
+    color: var(--red);
+  }
+
+  /* ---- 1. Story hero ---- */
+  .story-hero {
+    background:
+      linear-gradient(rgba(14, 12, 11, 0.72), rgba(14, 12, 11, 0.9)),
+      var(--hero-image) center / cover no-repeat;
+  }
+  .story-hero .inner {
+    padding-top: 110px;
+    padding-bottom: 110px;
+    text-align: center;
+  }
+  .kicker {
+    margin: 0 0 14px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(48px, 6vw, 84px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* ---- 2. Founder story ---- */
+  .founder .container {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+  .founder .grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 480px) 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .photo-wrap {
+    position: relative;
+  }
+  .photo {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(250, 246, 240, 0.1);
+  }
+  /* Red badge overlapping the bottom-right corner of the photo. */
+  .badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--red);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-radius: 4px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .badge span {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    opacity: 0.85;
+  }
+  .founder .section-title {
+    margin: 0 0 28px;
+  }
+  .paras {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(250, 246, 240, 0.8);
+  }
+  .paras p {
+    margin: 0;
+  }
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .cta-row.center {
+    justify-content: center;
+  }
+
+  /* ---- 3. What fusion means (light band) ---- */
+  .fusion {
+    background: var(--cream);
+    color: var(--bg);
+  }
+  .fusion .container {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+  .fusion-head {
+    margin-bottom: 56px;
+  }
+  /* Override the shared .sub colour for the light background. */
+  .fusion :global(.sub) {
+    color: rgba(14, 12, 11, 0.7);
+  }
+  .fusion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .fusion-card {
+    background: #ffffff;
+    border: 1px solid rgba(14, 12, 11, 0.08);
+    border-radius: 6px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(14, 12, 11, 0.05);
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .fusion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(14, 12, 11, 0.12);
+  }
+  .step {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .fusion-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .fusion-copy {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: rgba(14, 12, 11, 0.7);
+  }
+
+  /* ---- 4. Rules ---- */
+  .rules .container {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+  .rules .grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 480px);
+    gap: 64px;
+    align-items: center;
+  }
+  .rules-title {
+    margin: 0 0 32px;
+  }
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .rule {
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(250, 246, 240, 0.1);
+    align-items: baseline;
+  }
+  .rule:last-child {
+    border-bottom: none;
+  }
+  .rule-num {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--red);
+  }
+  .rule-title {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .rule-copy {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-55);
+  }
+  .rule-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .rule-photo {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  /* Nudge the right-hand column down for a staggered look. */
+  .rule-photo.offset {
+    margin-top: 24px;
+  }
+
+  /* ---- 5. Closing CTA ---- */
+  .story-cta {
+    background:
+      linear-gradient(rgba(14, 12, 11, 0.78), rgba(14, 12, 11, 0.88)),
+      var(--cta-image) center / cover no-repeat;
+    border-top: 1px solid var(--line);
+  }
+  .story-cta .inner {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    text-align: center;
+  }
+  .cta-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .cta-sub {
+    margin: 20px auto 0;
+    max-width: 48ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(250, 246, 240, 0.75);
+  }
+
+  /* ---- Responsive: collapse the two-column sections ---- */
+  @media (max-width: 860px) {
+    .founder .grid,
+    .rules .grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    /* Put the founder photo above the copy when stacked, and give the badge
+       room so it doesn't collide with the next section. */
+    .badge {
+      right: 12px;
+    }
+    .fusion-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

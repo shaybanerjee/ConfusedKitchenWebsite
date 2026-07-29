@@ -1,0 +1,17 @@
+# build output
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# Astro cache + generated types
+.astro/
+
+# environment variables
+.env
+.env.production
+
+# macOS / editor cruft
+.DS_Store
+*.log

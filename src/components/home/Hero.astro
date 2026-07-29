@@ -1,0 +1,112 @@
+---
+/**
+ * Hero — the homepage's opening banner: a full-bleed food photo darkened by
+ * two gradients (one horizontal for text legibility, one vertical to blend
+ * into the page below), with the headline, intro and primary CTAs on top.
+ *
+ * The content reveals in a staggered sequence on load via the shared
+ * [data-reveal] system + increasing `--reveal-delay` values.
+ */
+import Button from '../Button.astro';
+import { ORDER_ONLINE_URL, business } from '../../data/site';
+
+/* Hero background photo (Wix-hosted, carried over from the original site). */
+const HERO_IMAGE =
+  'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/fill/w_1920,h_1200,al_c,q_85/ck-hero.jpg';
+---
+
+<section class="hero" style={`--hero-image: url('${HERO_IMAGE}')`}>
+  <div class="container inner">
+    <p class="kicker" data-reveal style="--reveal-delay: 50ms">
+      Est. {business.established} · Scarborough, ON · 100% Halal
+    </p>
+
+    <h1 class="title" data-reveal style="--reveal-delay: 150ms">
+      Not Authentic.<br /><span class="accent">Just Fusion.</span>
+    </h1>
+
+    <p class="lede" data-reveal style="--reveal-delay: 300ms">
+      Tamil flavours meet North American classics, hand-rolled to order and
+      spiced the Scarborough way. Come hungry, leave confused (in the best way).
+    </p>
+
+    <div class="ctas" data-reveal style="--reveal-delay: 450ms">
+      <Button href="/menu" variant="red" size="lg">Explore the Menu</Button>
+      <Button href={ORDER_ONLINE_URL} variant="outline" size="lg">Order Pickup</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    /* Layered backgrounds (front → back):
+       1. horizontal fade so the left-side text stays readable,
+       2. vertical fade blending the photo into the page below,
+       3. the food photo itself. */
+    background:
+      linear-gradient(
+        105deg,
+        rgba(14, 12, 11, 0.94) 0%,
+        rgba(14, 12, 11, 0.82) 38%,
+        rgba(14, 12, 11, 0.45) 62%,
+        rgba(14, 12, 11, 0.25) 100%
+      ),
+      linear-gradient(
+        rgba(14, 12, 11, 0.2) 0%,
+        rgba(14, 12, 11, 0.15) 55%,
+        rgba(14, 12, 11, 0.96) 100%
+      ),
+      var(--hero-image) center / cover no-repeat;
+  }
+
+  .inner {
+    width: 100%;
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
+
+  .kicker {
+    margin: 0 0 18px;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    max-width: 13ch;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(54px, 7.5vw, 112px);
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .accent {
+    color: var(--red);
+  }
+
+  .lede {
+    margin: 28px 0 0;
+    max-width: 54ch;
+    font-size: 20px;
+    line-height: 1.6;
+    color: rgba(250, 246, 240, 0.95);
+    /* A soft shadow keeps the copy readable over the brighter right edge. */
+    text-shadow: 0 1px 8px rgba(14, 12, 11, 0.7);
+  }
+
+  .ctas {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+</style>

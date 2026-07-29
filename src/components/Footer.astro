@@ -1,0 +1,193 @@
+---
+/**
+ * Footer — identical on every page, so it is built once here from the shared
+ * site data: brand blurb, an "Explore" nav column, contact details, the hours
+ * summary, and a bottom bar with copyright, socials and the ToadEx credit.
+ */
+import {
+  business,
+  hours,
+  socials,
+  navLinks,
+  LOGO_URL,
+  ORDER_ONLINE_URL,
+} from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <!-- Brand column -->
+      <div class="brand">
+        <img src={LOGO_URL} alt={`${business.name} logo`} height="36" class="brand-logo" />
+        <p class="blurb">{business.blurb}</p>
+      </div>
+
+      <!-- Explore links (reuse the shared nav + the order link) -->
+      <nav class="col" aria-label="Footer">
+        <h4 class="col-title">Explore</h4>
+        {navLinks
+          .filter((link) => link.label !== 'Visit Us')
+          .map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href={ORDER_ONLINE_URL} target="_blank" rel="noopener noreferrer">Order Online</a>
+      </nav>
+
+      <!-- Contact -->
+      <div class="col">
+        <h4 class="col-title">Contact</h4>
+        <p class="muted">{business.address.line1}<br />{business.address.line2}</p>
+        <a href={business.phone.href}>{business.phone.display}</a>
+      </div>
+
+      <!-- Hours summary -->
+      <div class="col">
+        <h4 class="col-title">Hours</h4>
+        <p class="muted hours">
+          {hours.compact.map((line, i) => (
+            <>{i > 0 && <br />}{line}</>
+          ))}
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="bottom">
+      <span>© {year} {business.name}. All rights reserved.</span>
+      <div class="bottom-links">
+        <a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={socials.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://toadex.ca" target="_blank" rel="noopener noreferrer" class="credit">
+          Powered by ToadEx
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer-bg);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer .container {
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  /* Four columns: a wider brand column, then three link/info columns. */
+  .top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .brand-logo {
+    width: auto;
+    height: 36px;
+    align-self: flex-start;
+  }
+
+  .blurb {
+    margin: 0;
+    max-width: 36ch;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-55);
+  }
+
+  /* ---- Info / link columns ---- */
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+  }
+
+  .col-title {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .col a {
+    color: var(--ink-70);
+  }
+  .col a:hover {
+    color: var(--red);
+  }
+
+  .muted {
+    margin: 0;
+    color: var(--ink-70);
+    line-height: 1.6;
+  }
+
+  .hours {
+    line-height: 1.8;
+  }
+
+  /* ---- Bottom bar ---- */
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: rgba(250, 246, 240, 0.4);
+  }
+
+  .bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .bottom-links a {
+    color: rgba(250, 246, 240, 0.5);
+  }
+  .bottom-links a:hover {
+    color: var(--red);
+  }
+
+  .credit {
+    color: rgba(250, 246, 240, 0.4);
+  }
+
+  /* Stack the columns on smaller screens. */
+  @media (max-width: 820px) {
+    .top {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 32px;
+    }
+    /* Brand column spans the full width above the info columns. */
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .bottom {
+      justify-content: flex-start;
+    }
+  }
+</style>

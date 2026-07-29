@@ -1,0 +1,153 @@
+---
+/**
+ * MenuCategory — one section of the menu (e.g. "Epic Rolls"): a heading with
+ * an optional price badge, a tagline, the list of items in a responsive
+ * two-up column, and the category's hero photo alongside.
+ *
+ * Purely presentational — it takes a typed MenuCategory and renders it. The
+ * `id` becomes the scroll anchor used by the sticky category nav and by
+ * cross-page deep links from the homepage (e.g. /menu#rolls).
+ */
+import type { MenuCategory } from '../../data/menu';
+
+interface Props {
+  category: MenuCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<section id={category.id} class="category" data-reveal>
+  <!-- Heading + optional price badge -->
+  <div class="head">
+    <h2 class="name">{category.name}</h2>
+    {category.price && <span class="price-badge">{category.price}</span>}
+  </div>
+
+  <p class="tagline">{category.tagline}</p>
+
+  <!-- Items on the left, photo on the right -->
+  <div class="body">
+    <div class="items">
+      {category.items.map((item) => (
+        <div class="item">
+          <span class="item-name">
+            {item.name}
+            {item.tags && <span class="tags">{item.tags}</span>}
+          </span>
+          {item.price && <span class="item-price">{item.price}</span>}
+        </div>
+      ))}
+    </div>
+
+    <img class="photo" src={category.image} alt={category.alt} width="760" height="760" loading="lazy" />
+  </div>
+</section>
+
+<style>
+  .category {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 32px 36px;
+    /* Keep the anchored heading clear of the two stacked sticky bars
+       (site header + category nav) when jumped to. */
+    scroll-margin-top: 150px;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .price-badge {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--red);
+  }
+
+  .tagline {
+    margin: 8px 0 18px;
+    max-width: 70ch;
+    font-size: 14.5px;
+    color: var(--ink-55);
+  }
+
+  /* Items column flexes; the photo holds a fixed comfortable width. */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 300px);
+    gap: 36px;
+    align-items: start;
+  }
+
+  /* Items themselves wrap into two columns when there's room. */
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0 44px;
+    align-content: start;
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(250, 246, 240, 0.09);
+  }
+
+  .item-name {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  /* Emoji spice/veg tags, kept slightly smaller than the name. */
+  .tags {
+    font-size: 12.5px;
+  }
+
+  .item-price {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    color: var(--gold);
+  }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(250, 246, 240, 0.1);
+  }
+
+  /* Drop the photo below the items on narrow screens. */
+  @media (max-width: 720px) {
+    .category {
+      padding: 26px 22px;
+    }
+    .body {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    /* Photo first, then the list, reads better when stacked. */
+    .photo {
+      order: -1;
+      max-width: 320px;
+    }
+  }
+</style>

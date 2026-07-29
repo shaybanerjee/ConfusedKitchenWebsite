@@ -1,0 +1,251 @@
+---
+/**
+ * Header — the announcement bar plus the sticky site header (logo, primary
+ * nav, and the "Order Online" button).
+ *
+ * The nav links come from src/data/site.ts so the header and footer never
+ * disagree. The link matching the current page is highlighted; because the
+ * "Visit Us" link is an anchor on the homepage (/#visit), only the true page
+ * links (/, /menu, /our-story) are eligible to be "active".
+ *
+ * On narrow screens the desktop link row is hidden and a hamburger toggles a
+ * slide-down panel with the same links (progressive enhancement — the button
+ * only does anything once the small inline script at the bottom runs).
+ */
+import { navLinks, business, LOGO_URL, ORDER_ONLINE_URL } from '../data/site';
+import Button from './Button.astro';
+
+interface Props {
+  /** Optional announcement-bar text. Pass `null` to hide the bar entirely. */
+  announcement?: string | null;
+}
+
+const {
+  announcement = '100% Halal · Hand-rolled fresh daily · Order online for pickup',
+} = Astro.props;
+
+/* Current path, used to highlight the active nav link. Normalise a possible
+   trailing slash so "/menu/" still matches "/menu". */
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => href === path;
+---
+
+{announcement && <div class="announcement">{announcement}</div>}
+
+<header class="header">
+  <div class="container bar">
+    <!-- Logo → home -->
+    <a href="/" class="logo" aria-label={`${business.name} home`}>
+      <img src={LOGO_URL} alt={`${business.name} logo`} height="38" />
+    </a>
+
+    <!-- Desktop navigation (hidden under 900px) -->
+    <nav class="links" aria-label="Main">
+      {navLinks.map((link) => (
+        <a href={link.href} class:list={['nav-link', { active: isActive(link.href) }]}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="actions">
+      <Button href={ORDER_ONLINE_URL} variant="red" size="sm" class="order-btn">
+        Order Online
+      </Button>
+
+      <!-- Hamburger: shown under 900px, toggles the mobile panel below -->
+      <button
+        class="menu-btn"
+        id="menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile slide-down panel -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Main (mobile)" hidden>
+    {navLinks.map((link) => (
+      <a href={link.href} class:list={['mobile-link', { active: isActive(link.href) }]}>
+        {link.label}
+      </a>
+    ))}
+    <Button href={ORDER_ONLINE_URL} variant="red" size="md" class="mobile-order">
+      Order Online
+    </Button>
+  </nav>
+</header>
+
+<style>
+  /* ---- Announcement bar ---- */
+  .announcement {
+    background: var(--red);
+    color: #ffffff;
+    text-align: center;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---- Sticky header shell ---- */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* Semi-transparent, frosted so content scrolls softly underneath. */
+    background: rgba(14, 12, 11, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    width: auto;
+    height: 38px;
+  }
+
+  /* ---- Desktop links ---- */
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    padding: 4px 0;
+    color: rgba(250, 246, 240, 0.9);
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--red);
+  }
+
+  /* Active page: red text with a red underline. */
+  .nav-link.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* ---- Hamburger (hidden on desktop) ---- */
+  .menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-btn span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cream);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  /* Bars morph into an X while the panel is open. */
+  .header.menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .header.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .header.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ---- Mobile panel ---- */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px var(--gutter) 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .header.menu-open .mobile-menu {
+    display: flex;
+  }
+
+  .mobile-link {
+    padding: 12px 2px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250, 246, 240, 0.9);
+  }
+
+  .mobile-link.active {
+    color: var(--red);
+  }
+
+  .mobile-order {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  /* Swap desktop links for the hamburger below 900px. */
+  @media (max-width: 900px) {
+    .links,
+    .order-btn {
+      display: none;
+    }
+    .menu-btn {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Mobile menu open/close. The panel uses [hidden] for accessibility and a
+   * class on the header for styling; clicking any link closes it again.
+   */
+  const header = document.querySelector<HTMLElement>('.header');
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('mobile-menu');
+
+  if (header && btn && panel) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('menu-open', open);
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    btn.addEventListener('click', () =>
+      setOpen(!header.classList.contains('menu-open'))
+    );
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+  }
+</script>

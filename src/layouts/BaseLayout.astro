@@ -1,0 +1,121 @@
+---
+/**
+ * BaseLayout — the shared HTML shell every page renders inside.
+ *
+ * Responsibilities:
+ *   1. The document skeleton (<html>, <head>, <body>) and the sticky Header +
+ *      Footer, so pages only supply their own content.
+ *   2. SEO head tags built from the `title`/`description` props, plus a
+ *      canonical URL and Open Graph tags derived from the production `site`
+ *      in astro.config.mjs.
+ *   3. Self-hosted fonts (Oswald + Archivo via @fontsource) — no external
+ *      Google Fonts request, so there's no third-party round-trip or layout
+ *      shift.
+ *   4. A `head` slot for per-page extras (e.g. JSON-LD structured data).
+ *   5. The global scroll-reveal script that animates [data-reveal] elements
+ *      into view.
+ */
+
+// Global design tokens + reset (must load before any component styles).
+import '../styles/global.css';
+
+// Self-hosted display + body fonts, only the weights the design uses.
+import '@fontsource/oswald/400.css';
+import '@fontsource/oswald/500.css';
+import '@fontsource/oswald/600.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/archivo/400.css';
+import '@fontsource/archivo/500.css';
+import '@fontsource/archivo/600.css';
+import '@fontsource/archivo/700.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  /** Page <title> — shown in the browser tab and search results. */
+  title: string;
+  /** Meta description for search results (~150 chars). */
+  description: string;
+  /** Optional Open Graph image URL for link previews. */
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+
+/* Canonical URL = production origin (astro.config.mjs `site`) + current path.
+   Search engines use it to collapse duplicate URLs (e.g. a *.pages.dev preview
+   domain) onto the real one. */
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph: how the link looks when shared in chats and on socials. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Confused Kitchen" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <!-- Per-page extras (e.g. JSON-LD structured data) render here. -->
+    <slot name="head" />
+  </head>
+
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+
+    <script>
+      /**
+       * Scroll-reveal: fade + rise each [data-reveal] element as it enters the
+       * viewport. This is an upgrade over the original design, which animated
+       * everything on page load regardless of position; here below-the-fold
+       * content animates only when it is actually scrolled to.
+       *
+       * An element may set `style="--reveal-delay: 150ms"` to stagger within a
+       * group (used by hero content). Elements already on-screen at load reveal
+       * immediately, which is the desired behaviour for above-the-fold heroes.
+       *
+       * Respecting reduced-motion: the CSS in global.css only hides
+       * [data-reveal] when motion is allowed, so if a user prefers reduced
+       * motion the content is visible from the start and this script is a
+       * harmless no-op.
+       */
+      const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if (revealables.length > 0 && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target); // reveal once, then stop watching
+              }
+            }
+          },
+          // Start revealing slightly before the element is fully in view.
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+        );
+
+        revealables.forEach((el) => observer.observe(el));
+      } else {
+        // No IntersectionObserver support → just show everything.
+        revealables.forEach((el) => el.classList.add('is-revealed'));
+      }
+    </script>
+  </body>
+</html>

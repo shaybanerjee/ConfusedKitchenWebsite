@@ -1,0 +1,283 @@
+---
+/**
+ * MenuBoard — the whole interactive menu: the Take-Out / Catering toggle, the
+ * mode-specific title, the sticky category nav, every category, and the
+ * closing call-to-action.
+ *
+ * Design note: rather than pull in a UI framework for a single toggle, both
+ * menus are rendered to static HTML and one is shown at a time. A tiny inline
+ * script flips a `hidden` attribute on the matching panel/title and updates
+ * the toggle buttons. This keeps the page a fast, dependency-free static
+ * document while preserving the original's interactive feel.
+ *
+ * (The two menus use distinct category ids — `rolls` vs `c-rolls` — so the
+ * duplicated-but-hidden panels never collide on an id.)
+ */
+import { menus, type MenuMode } from '../../data/menu';
+import MenuCategory from './MenuCategory.astro';
+import Button from '../Button.astro';
+
+/* The order the toggle presents the two menus in. */
+const modes: MenuMode[] = ['takeout', 'catering'];
+const label: Record<MenuMode, string> = {
+  takeout: 'Take-Out',
+  catering: 'Catering',
+};
+
+/* Take-out is the default view on load. */
+const DEFAULT_MODE: MenuMode = 'takeout';
+---
+
+<!-- ============ HERO: title, legend, and the mode toggle ============ -->
+<section class="menu-hero">
+  <div class="container inner">
+    <p class="kicker">Not Authentic. Just Fusion.</p>
+
+    {/* One title/subtitle block per mode; only the active one is shown. */}
+    {modes.map((mode) => (
+      <div class="mode-title" data-mode-title={mode} hidden={mode !== DEFAULT_MODE}>
+        <h1 class="title">{menus[mode].title}</h1>
+        <p class="subtitle">{menus[mode].subtitle}</p>
+      </div>
+    ))}
+
+    <p class="legend">
+      <span class="spice">🔥</span> = choose your spice level 1-3
+      &nbsp;·&nbsp;
+      <span class="veg">🌿</span> = vegetarian
+    </p>
+
+    <div class="toggle" role="group" aria-label="Menu type">
+      {modes.map((mode) => (
+        <button
+          type="button"
+          class="toggle-btn"
+          data-mode-btn={mode}
+          aria-pressed={mode === DEFAULT_MODE ? 'true' : 'false'}
+        >
+          {label[mode]}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ One panel per mode (nav + categories + CTA) ============ -->
+{modes.map((mode) => {
+  const menu = menus[mode];
+  return (
+    <div class="menu-panel" data-mode-panel={mode} hidden={mode !== DEFAULT_MODE}>
+      {/* Sticky in-page category nav */}
+      <nav class="cat-nav" aria-label={`${label[mode]} menu categories`}>
+        <div class="container cat-nav-inner">
+          {menu.categories.map((cat) => (
+            <a href={`#${cat.id}`}>{cat.name}</a>
+          ))}
+        </div>
+      </nav>
+
+      <main class="container menu-main">
+        {menu.categories.map((cat) => (
+          <MenuCategory category={cat} />
+        ))}
+
+        {/* Closing CTA (changes copy + buttons per mode) */}
+        <div class="menu-cta" data-reveal>
+          <div>
+            <h2 class="cta-heading">{menu.cta.heading}</h2>
+            <p class="cta-sub">{menu.cta.sub}</p>
+          </div>
+          <div class="cta-actions">
+            <Button href={menu.cta.primaryHref} variant="dark" size="lg">
+              {menu.cta.primaryLabel}
+            </Button>
+            {menu.cta.secondaryLabel && menu.cta.secondaryHref && (
+              <Button href={menu.cta.secondaryHref} variant="cream" size="lg">
+                {menu.cta.secondaryLabel}
+              </Button>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+})}
+
+<style>
+  /* ---- Hero ---- */
+  .menu-hero {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-hero .inner {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0 0 14px;
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(44px, 5vw, 72px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .subtitle {
+    margin: 16px auto 0;
+    max-width: 58ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-70);
+  }
+
+  .legend {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-70);
+  }
+  .legend .spice { color: var(--spice); }
+  .legend .veg { color: var(--veg); }
+
+  /* ---- Mode toggle ---- */
+  .toggle {
+    display: inline-flex;
+    gap: 4px;
+    margin-top: 24px;
+    padding: 4px;
+    background: rgba(250, 246, 240, 0.06);
+    border: 1px solid rgba(250, 246, 240, 0.18);
+    border-radius: 4px;
+  }
+
+  .toggle-btn {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink-70);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  /* The active mode's button is filled red. */
+  .toggle-btn[aria-pressed='true'] {
+    background: var(--red);
+    color: #ffffff;
+  }
+
+  /* ---- Category nav (sticky under the site header) ---- */
+  .cat-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 40;
+    background: rgba(23, 19, 16, 0.95);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cat-nav-inner {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cat-nav-inner a {
+    padding: 14px;
+    white-space: nowrap;
+    color: rgba(250, 246, 240, 0.75);
+  }
+  .cat-nav-inner a:hover {
+    color: var(--red);
+  }
+
+  /* ---- Menu body ---- */
+  .menu-main {
+    padding-top: 28px;
+    padding-bottom: 72px;
+  }
+
+  /* ---- Closing CTA band ---- */
+  .menu-cta {
+    margin-top: 48px;
+    background: var(--red);
+    border-radius: 8px;
+    padding: 44px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cta-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .cta-sub {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+  /**
+   * Menu mode toggle. Clicking a toggle button reveals that mode's title and
+   * panel (and its sticky category nav) while hiding the other, then updates
+   * the buttons' pressed state. Everything is already in the DOM, so switching
+   * is instant and needs no network request.
+   */
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]');
+  const titles = document.querySelectorAll<HTMLElement>('[data-mode-title]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-mode-panel]');
+
+  const setMode = (mode: string) => {
+    titles.forEach((el) => (el.hidden = el.dataset.modeTitle !== mode));
+    panels.forEach((el) => (el.hidden = el.dataset.modePanel !== mode));
+    buttons.forEach((btn) =>
+      btn.setAttribute('aria-pressed', String(btn.dataset.modeBtn === mode))
+    );
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.modeBtn) setMode(btn.dataset.modeBtn);
+    });
+  });
+</script>

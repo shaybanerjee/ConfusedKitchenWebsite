@@ -1,0 +1,43 @@
+---
+/**
+ * Menu page — thin wrapper around <MenuBoard>, which holds all the menu logic
+ * and markup. Also emits Menu structured data so search engines understand
+ * this is the restaurant's menu.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuBoard from '../components/menu/MenuBoard.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Confused Kitchen Take-Out and Catering Menu',
+  description:
+    'Tamil fusion menu: epic rolls, kothu roti, fried rice, burgers, fries, mac and cheese, curries, dessert rolls, drinks and catering trays.',
+  inLanguage: 'en-CA',
+  provider: {
+    '@type': 'Restaurant',
+    name: 'Confused Kitchen',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '5005 Steeles Ave E Unit #107',
+      addressLocality: 'Scarborough',
+      addressRegion: 'ON',
+      postalCode: 'M1V 5K1',
+      addressCountry: 'CA',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title="Menu | Confused Kitchen - Take-Out and Catering in Scarborough"
+  description="Full take-out menu for Confused Kitchen in Scarborough: epic rolls from $2.50, kothu roti, fried rice, smash burgers, loaded fries, mac & cheese bowls, curries, dessert rolls and specialty drinks. Catering trays for events. 100% Halal."
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <MenuBoard />
+</BaseLayout>

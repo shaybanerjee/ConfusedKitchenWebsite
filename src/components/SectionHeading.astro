@@ -1,0 +1,43 @@
+---
+/**
+ * SectionHeading — the "eyebrow + big title" pair that opens almost every
+ * section (e.g. red "What we're known for" over "Signature Dishes").
+ *
+ * Centralising it keeps the type scale identical everywhere and means a
+ * heading-style tweak happens in one file. Pass `align="center"` for the
+ * centred variant used by the gallery, reviews and social sections. An
+ * optional `sub` renders a paragraph of supporting copy beneath the title.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Optional supporting sentence under the title. */
+  sub?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, title, sub, align = 'left' } = Astro.props;
+---
+
+<div class:list={['heading', align === 'center' && 'is-center']}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 class="section-title" set:html={title} />
+  {sub && <p class="sub">{sub}</p>}
+</div>
+
+<style>
+  .is-center {
+    text-align: center;
+    /* Keep centred intros to a comfortable measure. */
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sub {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-70);
+  }
+</style>

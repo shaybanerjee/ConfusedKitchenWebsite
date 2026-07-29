@@ -1,0 +1,120 @@
+---
+/**
+ * Button — the site's one call-to-action component, rendered as a link.
+ *
+ * The design reuses a handful of button treatments (solid red, outlined,
+ * solid dark, solid cream) at two or three sizes. Rather than repeat those
+ * inline styles on every page, they live here as `variant` + `size` props so
+ * every button stays visually consistent and is changed in one place.
+ *
+ * Always renders an <a> because every button on this marketing site navigates
+ * somewhere (menu, online ordering, phone, map). External links (http / tel /
+ * mailto) automatically open appropriately and get safe rel attributes.
+ */
+interface Props {
+  /** Where the button links to. */
+  href: string;
+  /** Visual treatment. See the styles below for what each looks like. */
+  variant?: 'red' | 'outline' | 'dark' | 'cream' | 'outline-dark';
+  /** Padding + font-size preset. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Extra classes (e.g. layout helpers from the parent). */
+  class?: string;
+}
+
+const { href, variant = 'red', size = 'md', class: className = '' } = Astro.props;
+
+/* Open real external destinations in a new tab; keep in-site and tel/mailto
+   links in the same tab. */
+const isExternal = /^https?:\/\//.test(href);
+const target = isExternal ? '_blank' : undefined;
+const rel = isExternal ? 'noopener noreferrer' : undefined;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn-${variant}`, `btn-${size}`, className]}
+  target={target}
+  rel={rel}
+>
+  <slot />
+</a>
+
+<style>
+  /* Shared shape + typography for every variant. Buttons use the condensed
+     display font in uppercase to match the design's headings. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* ---- Sizes ---- */
+  .btn-sm { padding: 12px 26px; font-size: 15px; }
+  .btn-md { padding: 15px 34px; font-size: 16px; }
+  .btn-lg { padding: 17px 38px; font-size: 17px; }
+
+  /* ---- Variants ---- */
+
+  /* Solid red — the primary action (Order Online, Explore the Menu). */
+  .btn-red {
+    background: var(--red);
+    color: #ffffff;
+  }
+  .btn-red:hover {
+    background: var(--red-dark);
+    color: #ffffff;
+  }
+
+  /* Outlined cream — secondary action on dark backgrounds. */
+  .btn-outline {
+    border: 1.5px solid rgba(250, 246, 240, 0.5);
+    color: var(--cream);
+  }
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgba(250, 246, 240, 0.08);
+    color: var(--cream);
+  }
+
+  /* Solid dark — used on the red menu CTA band, where red-on-red won't work. */
+  .btn-dark {
+    background: var(--bg);
+    color: var(--cream);
+  }
+  .btn-dark:hover {
+    background: var(--cream);
+    color: var(--bg);
+  }
+
+  /* Solid cream — inverse of dark, for use on the red band's secondary slot. */
+  .btn-cream {
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+  }
+  .btn-cream:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* Outlined dark — for the cream (light) sections, e.g. "Read all reviews". */
+  .btn-outline-dark {
+    border: 1.5px solid var(--bg);
+    color: var(--bg);
+  }
+  .btn-outline-dark:hover {
+    background: var(--bg);
+    color: var(--cream);
+  }
+</style>
