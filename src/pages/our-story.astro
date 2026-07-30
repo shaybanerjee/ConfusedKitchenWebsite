@@ -1,12 +1,12 @@
 ---
 /**
- * Our Story page — the brand story: founder intro, what "fusion" means, the
- * kitchen's guiding rules, and a closing CTA.
+ * Our Story page — the brand story: founder intro, what "fusion" means, and a
+ * closing CTA.
  *
  * These sections are one-offs (used only here), so they live inline in this
  * page rather than as shared components — but the repeated bits within the
- * page (the three "fusion" cards, the four "rules") are driven by local data
- * arrays so the markup stays a clean loop.
+ * page (the three "fusion" cards) are driven by a local data array so the
+ * markup stays a clean loop.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -32,50 +32,6 @@ const fusionCards = [
   },
 ];
 
-/* Section 4 — "The Rules We Cook By": the numbered values list. */
-const rules = [
-  {
-    num: '01',
-    title: 'Fresh, fried to order',
-    copy: 'Rolls are hand-rolled daily and never fried until you order them.',
-  },
-  {
-    num: '02',
-    title: '100% Halal, always',
-    copy: 'Everything on the menu, from the mutton to the smash patties.',
-  },
-  {
-    num: '03',
-    title: 'Spice is your call',
-    copy: 'Levels 1 to 3 on kothus and curries, mild enough for first-timers, hot enough for the aunties.',
-  },
-  {
-    num: '04',
-    title: 'Community first',
-    copy: 'Born at Steeles & Markham Rd, cooking for the neighbourhood that raised us. Takeout and catering, with frozen rolls for home.',
-  },
-];
-
-/* The 2×2 photo grid beside the rules. */
-const ruleImages = [
-  {
-    src: 'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/crop/x_753,y_0,w_1849,h_2000/fill/w_600,h_720,al_c,q_85/story-kothu.jpg',
-    alt: 'Kothu roti fresh off the griddle',
-  },
-  {
-    src: 'https://static.wixstatic.com/media/01c356_79e76c8a064c4132a13458afc157b41e~mv2.jpg/v1/crop/x_219,y_661,w_1436,h_1563/fill/w_600,h_720,al_c,q_85/story-chili.jpg',
-    alt: 'Chili chicken tossed with peppers',
-  },
-  {
-    src: 'https://static.wixstatic.com/media/01c356_2744d893c0fd45abb2238a3ad14c0a35~mv2.jpg/v1/crop/x_193,y_382,w_1229,h_1327/fill/w_600,h_720,al_c,q_85/story-mac.jpg',
-    alt: 'House-made creamy mac and cheese',
-  },
-  {
-    src: 'https://static.wixstatic.com/media/01c356_0c8ec1c98b364e9ca495fcc6edf1a722~mv2.jpg/v1/crop/x_0,y_373,w_1080,h_1175/fill/w_600,h_720,al_c,q_85/story-dessert.jpg',
-    alt: 'Sweet dessert rolls',
-  },
-];
-
 /* Background photos for the two full-bleed sections. */
 const STORY_HERO =
   'https://static.wixstatic.com/media/01c356_cd5d9ae800cd4e759ac8d49d6e7aac80~mv2.jpg/v1/fill/w_1920,h_760,al_c,q_85/ck-story-hero.jpg';
@@ -87,7 +43,7 @@ const STORY_CTA =
 
 <BaseLayout
   title="Our Story | Confused Kitchen - Tamil Fusion Born in Scarborough"
-  description="Meet TJ, the Scarborough native behind Confused Kitchen. 25+ years of culinary expertise, Tamil flavours and North American classics, fused since 2018. 100% Halal."
+  description="Meet TJ, the Scarborough native behind Confused Kitchen. 25+ years of culinary expertise, Tamil flavours and North American classics, fused since 2018."
 >
   <!-- ============ 1. STORY HERO ============ -->
   <section class="story-hero" style={`--hero-image: url('${STORY_HERO}')`}>
@@ -116,8 +72,7 @@ const STORY_CTA =
         <h2 class="section-title" data-reveal>Built by TJ.<br />Raised by Scarborough.</h2>
         <div class="paras">
           <p>Confused Kitchen was founded by TJ, a proud Scarborough native with over 25 years of culinary expertise. Growing up between two food worlds, the Tamil flavours of home and the burgers and poutine of the neighbourhood, TJ never saw a reason to choose.</p>
-          <p>So in 2018, he stopped choosing. Confused Kitchen opened its doors with one idea: take the nostalgic tastes of both worlds and fuse them into something bold and new. The Mac & Cheese Mutton Roll was born, and Scarborough hasn't been the same since.</p>
-          <p>Every roll is still hand-rolled. Every kothu still hits the griddle to order. And everything on the menu is 100% Halal.</p>
+          <p>So in 2018, he stopped choosing. Confused Kitchen opened its doors with one idea: take the nostalgic tastes of both worlds and fuse them into something bold and new.</p>
         </div>
         <div class="cta-row">
           <Button href="/menu" variant="red" size="md">See the Menu</Button>
@@ -151,43 +106,7 @@ const STORY_CTA =
     </div>
   </section>
 
-  <!-- ============ 4. THE RULES WE COOK BY ============ -->
-  <section class="rules">
-    <div class="container grid">
-      <!-- Numbered list -->
-      <div>
-        <p class="eyebrow">Our promise</p>
-        <h2 class="section-title rules-title">The Rules We Cook By</h2>
-        <div class="rules-list">
-          {rules.map((rule) => (
-            <div class="rule" data-reveal>
-              <span class="rule-num">{rule.num}</span>
-              <div>
-                <h3 class="rule-title">{rule.title}</h3>
-                <p class="rule-copy">{rule.copy}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- 2×2 photo grid (second column offset for rhythm) -->
-      <div class="rule-photos" data-reveal>
-        {ruleImages.map((img, i) => (
-          <img
-            src={img.src}
-            alt={img.alt}
-            class:list={['rule-photo', { offset: i % 2 === 1 }]}
-            width="600"
-            height="720"
-            loading="lazy"
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 5. CLOSING CTA (full-bleed) ============ -->
+  <!-- ============ CLOSING CTA (full-bleed) ============ -->
   <section class="story-cta" style={`--cta-image: url('${STORY_CTA}')`}>
     <div class="container inner">
       <h2 class="cta-title">Come get confused<br /><span class="accent">with us.</span></h2>
@@ -364,71 +283,7 @@ const STORY_CTA =
     color: rgba(14, 12, 11, 0.7);
   }
 
-  /* ---- 4. Rules ---- */
-  .rules .container {
-    padding-top: 104px;
-    padding-bottom: 104px;
-  }
-  .rules .grid {
-    display: grid;
-    grid-template-columns: 1fr minmax(300px, 480px);
-    gap: 64px;
-    align-items: center;
-  }
-  .rules-title {
-    margin: 0 0 32px;
-  }
-  .rules-list {
-    display: flex;
-    flex-direction: column;
-  }
-  .rule {
-    display: flex;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid rgba(250, 246, 240, 0.1);
-    align-items: baseline;
-  }
-  .rule:last-child {
-    border-bottom: none;
-  }
-  .rule-num {
-    flex-shrink: 0;
-    font-family: var(--font-display);
-    font-size: 20px;
-    color: var(--red);
-  }
-  .rule-title {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .rule-copy {
-    margin: 0;
-    font-size: 15.5px;
-    line-height: 1.6;
-    color: var(--ink-55);
-  }
-  .rule-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .rule-photo {
-    width: 100%;
-    aspect-ratio: 5 / 6;
-    object-fit: cover;
-    border-radius: 6px;
-  }
-  /* Nudge the right-hand column down for a staggered look. */
-  .rule-photo.offset {
-    margin-top: 24px;
-  }
-
-  /* ---- 5. Closing CTA ---- */
+  /* ---- Closing CTA ---- */
   .story-cta {
     background:
       linear-gradient(rgba(14, 12, 11, 0.78), rgba(14, 12, 11, 0.88)),
@@ -459,8 +314,7 @@ const STORY_CTA =
 
   /* ---- Responsive: collapse the two-column sections ---- */
   @media (max-width: 860px) {
-    .founder .grid,
-    .rules .grid {
+    .founder .grid {
       grid-template-columns: 1fr;
       gap: 48px;
     }

@@ -1,7 +1,7 @@
 ---
 /**
- * Header — the announcement bar plus the sticky site header (logo, primary
- * nav, and the "Order Online" button).
+ * Header — the sticky site header (logo, primary nav, and the "Order Online"
+ * button).
  *
  * The nav links come from src/data/site.ts so the header and footer never
  * disagree. The link matching the current page is highlighted; because the
@@ -15,22 +15,11 @@
 import { navLinks, business, LOGO_URL, ORDER_ONLINE_URL } from '../data/site';
 import Button from './Button.astro';
 
-interface Props {
-  /** Optional announcement-bar text. Pass `null` to hide the bar entirely. */
-  announcement?: string | null;
-}
-
-const {
-  announcement = '100% Halal · Hand-rolled fresh daily · Order online for pickup',
-} = Astro.props;
-
 /* Current path, used to highlight the active nav link. Normalise a possible
    trailing slash so "/menu/" still matches "/menu". */
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => href === path;
 ---
-
-{announcement && <div class="announcement">{announcement}</div>}
 
 <header class="header">
   <div class="container bar">
@@ -80,18 +69,6 @@ const isActive = (href: string) => href === path;
 </header>
 
 <style>
-  /* ---- Announcement bar ---- */
-  .announcement {
-    background: var(--red);
-    color: #ffffff;
-    text-align: center;
-    padding: 9px 16px;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
   /* ---- Sticky header shell ---- */
   .header {
     position: sticky;

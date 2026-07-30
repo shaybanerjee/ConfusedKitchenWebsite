@@ -18,7 +18,7 @@ export const business = {
   established: 2018,
   /** Short blurb reused in the footer and meta descriptions. */
   blurb:
-    'Tamil fusion, born and raised in Scarborough. Not authentic. Just fusion. Est. 2018 · 100% Halal.',
+    'Tamil fusion, born and raised in Scarborough. Not authentic. Just fusion. Est. 2018.',
 
   phone: {
     /** Human-readable form for display. */
