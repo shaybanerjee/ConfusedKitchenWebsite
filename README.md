@@ -1,5 +1,5 @@
 # Confused Kitchen — Website
-
+ 
 The Confused Kitchen restaurant site (Scarborough, ON), built with
 [Astro](https://astro.build) as a fast, fully static site. It is a hand-written
 conversion of the original single-file HTML design into a maintainable,
