@@ -86,10 +86,5 @@ export const navLinks = [
   { href: '/#visit', label: 'Visit Us' },
 ] as const;
 
-/**
- * The Confused Kitchen logo. It is currently hosted on Wix's CDN (carried over
- * from the original site); swap this for a local `/logo.png` in `public/` when
- * the asset is available.
- */
-export const LOGO_URL =
-  'https://static.wixstatic.com/media/01c356_eddbfc054c5c45c1a2ddbfa96e62851d~mv2.png/v1/fill/w_640,h_160,al_c,q_90/ck-logo.png';
+/** The Confused Kitchen logo, self-hosted in public/img/. */
+export const LOGO_URL = '/img/ck-logo.png';

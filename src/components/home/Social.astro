@@ -8,28 +8,28 @@ import { socials } from '../../data/site';
 /* Six recent-looking food shots; every tile links to the Instagram profile. */
 const posts = [
   {
-    src: 'https://static.wixstatic.com/media/01c356_ad2061e4111641de9da8c26b55f7145a~mv2.jpg/v1/crop/x_710,y_68,w_1726,h_1869/fill/w_420,h_420,al_c,q_85/ig-1.jpg',
-    alt: 'Instagram post ofepic rolls',
+    src: '/img/ig-1.jpg',
+    alt: 'Instagram post of epic rolls',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_0c8ec1c98b364e9ca495fcc6edf1a722~mv2.jpg/v1/crop/x_0,y_373,w_1080,h_1175/fill/w_420,h_420,al_c,q_85/ig-2.jpg',
-    alt: 'Instagram post ofdessert rolls',
+    src: '/img/ig-2.jpg',
+    alt: 'Instagram post of dessert rolls',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_73efa98f4c6549fda66d8959f49944d7~mv2.jpg/v1/crop/x_770,y_0,w_1814,h_1965/fill/w_420,h_420,al_c,q_85/ig-3.jpg',
-    alt: 'Instagram post ofsmash burger',
+    src: '/img/ig-3.jpg',
+    alt: 'Instagram post of smash burger',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/crop/x_753,y_0,w_1849,h_2000/fill/w_420,h_420,al_c,q_85/ig-4.jpg',
-    alt: 'Instagram post ofkothu roti',
+    src: '/img/ig-4.jpg',
+    alt: 'Instagram post of kothu roti',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_79e76c8a064c4132a13458afc157b41e~mv2.jpg/v1/crop/x_219,y_661,w_1436,h_1563/fill/w_420,h_420,al_c,q_85/ig-5.jpg',
-    alt: 'Instagram post ofchili chicken',
+    src: '/img/ig-5.jpg',
+    alt: 'Instagram post of chili chicken',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_5cf2b0cab8394422aaf0b3e900ca6cde~mv2.jpg/v1/crop/x_221,y_646,w_1394,h_1516/fill/w_420,h_420,al_c,q_85/ig-6.jpg',
-    alt: 'Instagram post ofbiryani',
+    src: '/img/ig-6.jpg',
+    alt: 'Instagram post of biryani',
   },
 ];
 ---
@@ -42,8 +42,8 @@ const posts = [
 
     <div class="grid">
       {posts.map((post) => (
-        <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Confused Kitchen on Instagram">
-          <img src={post.src} alt={post.alt} class="tile" width="420" height="420" loading="lazy" />
+        <a class="tile" href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Confused Kitchen on Instagram">
+          <img src={post.src} alt={post.alt} width="420" height="420" loading="lazy" />
         </a>
       ))}
     </div>
@@ -87,13 +87,20 @@ const posts = [
   }
 
   .tile {
+    display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
+    overflow: hidden;
     border-radius: 4px;
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     transition: opacity 0.18s ease;
   }
-  .tile:hover {
+  .tile:hover img {
     opacity: 0.75;
   }
 

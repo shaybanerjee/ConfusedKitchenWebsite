@@ -62,10 +62,11 @@ src/
 
 ## Images
 
-Photography is currently served from the restaurant's existing Wix CDN URLs
-(carried over from the original site). To fully self-host, download the images
-into `public/` and update the URLs in `src/data/menu.ts` and the relevant home
-/ story components.
+All photography is self-hosted in `public/img/` (menu items, gallery, social
+grid, hero/story backgrounds and the logo). To swap a photo, drop the new file
+in `public/img/` and point the reference at it: menu photos live in
+`src/data/menu.ts`, the logo in `src/data/site.ts`, and the rest in the
+relevant home / story components.
 
 ## Deployment
 

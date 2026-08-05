@@ -8,23 +8,23 @@ import SectionHeading from '../SectionHeading.astro';
 
 const images = [
   {
-    src: 'https://static.wixstatic.com/media/01c356_16007bf547ba44d794411314e795e3d5~mv2.jpg/v1/crop/x_814,y_312,w_1370,h_1369/fill/w_600,h_720,al_c,q_85/ck-gallery-rolls.jpg',
+    src: '/img/ck-gallery-rolls.jpg',
     alt: 'Hand-rolled epic rolls fried golden',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_79e76c8a064c4132a13458afc157b41e~mv2.jpg/v1/crop/x_219,y_661,w_1436,h_1563/fill/w_600,h_720,al_c,q_85/ck-gallery-chili-chicken.jpg',
+    src: '/img/ck-gallery-chili-chicken.jpg',
     alt: 'Chili chicken with peppers',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_2744d893c0fd45abb2238a3ad14c0a35~mv2.jpg/v1/crop/x_193,y_382,w_1229,h_1327/fill/w_600,h_720,al_c,q_85/ck-gallery-mac.jpg',
+    src: '/img/ck-gallery-mac.jpg',
     alt: 'Creamy baked mac and cheese',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_5cf2b0cab8394422aaf0b3e900ca6cde~mv2.jpg/v1/crop/x_221,y_646,w_1394,h_1516/fill/w_600,h_720,al_c,q_85/ck-gallery-biryani.jpg',
+    src: '/img/ck-gallery-biryani.jpg',
     alt: 'Aromatic chicken biryani with raita',
   },
   {
-    src: 'https://static.wixstatic.com/media/01c356_cd5d9ae800cd4e759ac8d49d6e7aac80~mv2.jpg/v1/crop/x_725,y_170,w_1662,h_1661/fill/w_600,h_720,al_c,q_85/ck-gallery-fried-rice.jpg',
+    src: '/img/ck-gallery-fried-rice.jpg',
     alt: 'Wok-fried rice with chili chicken',
   },
 ];
@@ -37,15 +37,9 @@ const images = [
 
   <div class="strip">
     {images.map((img, i) => (
-      <img
-        src={img.src}
-        alt={img.alt}
-        class:list={['tile', { offset: i % 2 === 1 }]}
-        width="600"
-        height="720"
-        loading="lazy"
-        data-reveal
-      />
+      <div class:list={['tile', { offset: i % 2 === 1 }]} data-reveal>
+        <img src={img.src} alt={img.alt} width="600" height="720" loading="lazy" />
+      </div>
     ))}
   </div>
 </section>
@@ -70,11 +64,18 @@ const images = [
   .tile {
     width: 100%;
     aspect-ratio: 5 / 6;
-    object-fit: cover;
+    overflow: hidden;
     border-radius: 4px;
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
   }
-  .tile:hover {
+  /* Zoom the image within its fixed frame on hover. */
+  .tile:hover img {
     transform: scale(1.03);
   }
 

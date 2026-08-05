@@ -14,7 +14,7 @@ const dishes = [
     price: '$2.50',
     copy: 'Extra-creamy house mac & spicy mutton curry, hand-rolled and golden-fried. The one everyone talks about.',
     image:
-      'https://static.wixstatic.com/media/01c356_ad2061e4111641de9da8c26b55f7145a~mv2.jpg/v1/crop/x_758,y_257,w_1488,h_1488/fill/w_700,h_700,al_c,q_85/ck-mutton-rolls.jpg',
+      '/img/ck-mutton-rolls.jpg',
     alt: 'Mac and cheese mutton epic rolls at Confused Kitchen',
   },
   {
@@ -23,7 +23,7 @@ const dishes = [
     price: '$15',
     copy: 'Chopped roti tossed on a hot griddle with mutton curry. Choose your spice level, 1 to 3.',
     image:
-      'https://static.wixstatic.com/media/01c356_d8f3eb61735d4cf7a810c00bcce28de4~mv2.jpg/v1/crop/x_753,y_0,w_1849,h_2000/fill/w_700,h_700,al_c,q_85/ck-kothu-roti.jpg',
+      '/img/ck-kothu-roti.jpg',
     alt: 'Classic mutton kothu roti at Confused Kitchen Scarborough',
   },
   {
@@ -32,7 +32,7 @@ const dishes = [
     price: '$9',
     copy: 'Smashed and stacked with house CK sauce. Juicy with a proper kick.',
     image:
-      'https://static.wixstatic.com/media/01c356_73efa98f4c6549fda66d8959f49944d7~mv2.jpg/v1/crop/x_770,y_0,w_1814,h_1965/fill/w_700,h_700,al_c,q_85/ck-smash-burger.jpg',
+      '/img/ck-smash-burger.jpg',
     alt: 'Spicy smash burger at Confused Kitchen',
   },
   {
@@ -41,7 +41,7 @@ const dishes = [
     price: '$14',
     copy: 'Golden fries loaded with cheese curds, gravy and slow-cooked spicy mutton.',
     image:
-      'https://static.wixstatic.com/media/01c356_93376640b1064aca8cd72e791a876630~mv2.jpg/v1/crop/x_460,y_0,w_996,h_1080/fill/w_700,h_700,al_c,q_85/ck-mutton-poutine.jpg',
+      '/img/ck-mutton-poutine.jpg',
     alt: 'Mutton poutine with gravy and cheese at Confused Kitchen',
   },
 ];
@@ -58,7 +58,9 @@ const dishes = [
     <div class="grid">
       {dishes.map((dish) => (
         <a href={dish.href} class="card" data-reveal>
-          <img src={dish.image} alt={dish.alt} class="photo" width="700" height="700" loading="lazy" />
+          <div class="photo">
+            <img src={dish.image} alt={dish.alt} width="700" height="700" loading="lazy" />
+          </div>
           <div class="body">
             <div class="row">
               <h3 class="name">{dish.name}</h3>
@@ -125,10 +127,19 @@ const dishes = [
     color: var(--cream);
   }
 
+  /* Ratio on the wrapper, image fills it — reliable where aspect-ratio on the
+     <img> itself gets stretched by the card layout. */
   .photo {
     width: 100%;
     aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    display: block;
   }
 
   .body {
